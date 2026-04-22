@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="[http://www.thymeleaf.org](http://www.thymeleaf.org)">
+<head>
+    <meta charset="UTF-8">
+    <title>Đặt món nhanh</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f7f6; padding: 20px; }
+        .receipt-card { background: white; width: 400px; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin: auto;}
+        .item-row { display: flex; justify-content: space-between; border-bottom: 1px dashed #ccc; padding: 10px 0; }
+        .summary-row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 14px; color: #555;}
+        .total-row { display: flex; justify-content: space-between; font-size: 20px; font-weight: bold; color: #d9534f; margin-top: 15px; border-top: 2px solid #eee; padding-top: 15px;}
+    </style>
+</head>
+<body>
+
+<div class="receipt-card">
+    <h2 style="text-align: center;">Hóa Đơn Của Bạn</h2>
+
+    <div class="item-row" th:each="item : ${summary.items}">
+            <span>
+                <b th:text="${item.quantity}">2</b> x
+                <span th:text="${item.name}">Món A mẫu (Mock Text)</span>
+            </span>
+        <span th:text="${#numbers.formatDecimal(item.price * item.quantity, 0, 'COMMA', 0, 'POINT')} + ' đ'">100,000 đ</span>
+    </div>
+
+    <div style="margin-top: 20px;">
+        <div class="summary-row">
+            <span>Cộng tiền hàng:</span>
+            <span th:text="${#numbers.formatDecimal(summary.subTotal, 0, 'COMMA', 0, 'POINT')} + ' đ'">100,000 đ</span>
+        </div>
+        <div class="summary-row">
+            <span>Thuế VAT (10%):</span>
+            <span th:text="${#numbers.formatDecimal(summary.tax, 0, 'COMMA', 0, 'POINT')} + ' đ'">10,000 đ</span>
+        </div>
+        <div class="total-row">
+            <span>TỔNG THANH TOÁN:</span>
+            <span th:text="${#numbers.formatDecimal(summary.total, 0, 'COMMA', 0, 'POINT')} + ' đ'">110,000 đ</span>
+        </div>
+    </div>
+
+    <button style="width: 100%; padding: 15px; background: #28a745; color: white; border: none; border-radius: 5px; margin-top: 20px; font-size: 16px; cursor: pointer;">
+        Xác nhận đặt đơn
+    </button>
+</div>
+
+</body>
+</html>
